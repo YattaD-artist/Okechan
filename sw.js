@@ -1,16 +1,21 @@
-const CACHE = 'okechan-v1';
+const CACHE = 'okechan-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './Okechan.png',
-  './Okechan-192.png',
-  './Okechan-180.png'
+  './Okechan-192.png'
 ];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(ASSETS))
+    caches.open(CACHE).then((c) => {
+      return Promise.all(
+        ASSETS.map((url) =>
+          c.add(url).catch((err) => console.warn('Bỏ qua cache:', url, err))
+        )
+      );
+    })
   );
   self.skipWaiting();
 });
@@ -25,6 +30,7 @@ self.addEventListener('activate', (e) => {
 });
 
 self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
   e.respondWith(
     caches.match(e.request).then((r) => r || fetch(e.request))
   );
