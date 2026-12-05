@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Ô-kê-chan!!!</title>
 
-<!-- ICON + PWA -->
+<!-- ICON -->
 <link rel="icon" type="image/png" href="Okechan.png">
-<link rel="apple-touch-icon" href="Okechan-180.png">
+<link rel="apple-touch-icon" href="Okechan-192.png">
+
+<!-- PWA -->
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ff4d6d">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Okechan">
-<meta name="mobile-web-app-capable" content="yes">
 
 <!-- FONT -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,11 +82,30 @@
   <h1>Ô-kê-chan!!!</h1>
 
   <script>
+    // 1) Đăng ký service worker
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').catch(console.error);
       });
     }
+
+    // 2) Khóa hướng dọc (dự phòng khi manifest bị bỏ qua)
+    (function lockPortrait() {
+      if (!screen.orientation || !screen.orientation.lock) return;
+
+      const lock = () => {
+        screen.orientation.lock('portrait-primary')
+          .catch((err) => console.warn('Không khóa được hướng:', err));
+      };
+
+      lock();
+
+      screen.orientation.addEventListener('change', () => {
+        if (screen.orientation.type.indexOf('portrait') === -1) {
+          lock();
+        }
+      });
+    })();
   </script>
 </body>
 </html>
