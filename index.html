@@ -3,109 +3,440 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Ô-kê-chan!!!</title>
+<title>Okechan - Fanpage</title>
 
-<!-- ICON -->
 <link rel="icon" type="image/png" href="Okechan.png">
-<link rel="apple-touch-icon" href="Okechan-192.png">
-
-<!-- PWA -->
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff4d6d">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Okechan">
-
-<!-- FONT -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { height: 100%; }
-
   body {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 100vh;
-    min-height: 100dvh;
-    padding: 1rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f0f2f5;
+    color: #050505;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    padding-bottom: 20px;
+  }
+  button { font-family: inherit; cursor: pointer; }
+
+  /* ===== TOP BAR ===== */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid #e4e6eb;
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 12px; height: 56px;
+  }
+  .topbar .back {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #e4e6eb; border: none; font-size: 18px; color: #050505;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .topbar .fb-logo {
+    color: #1877f2; font-weight: 900; font-size: 26px;
+    letter-spacing: -1px; margin-left: 4px;
+  }
+  .topbar .spacer { flex: 1; }
+  .topbar .icon-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #e4e6eb; border: none; font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    color: #050505;
+  }
+
+  /* ===== COVER ===== */
+  .cover {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 180px;
     overflow: hidden;
-    text-align: center;
-    background: radial-gradient(circle at 50% 40%, #2b1055 0%, #0b0118 70%);
+    background:
+      radial-gradient(circle at 15% 40%, rgba(255,255,255,0.18) 0%, transparent 45%),
+      radial-gradient(circle at 85% 70%, rgba(255,255,255,0.14) 0%, transparent 40%),
+      linear-gradient(135deg, #ff2d2d 0%, #ffb703 55%, #ffd166 100%);
+  }
+  .cover::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 16px 16px;
+    opacity: 0.5;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .cover-text {
+    position: absolute;
+    bottom: 14px; left: 18px; right: 18px;
+    font-size: clamp(28px, 8vw, 52px);
+    font-weight: 900; color: #fff;
+    text-shadow: 2px 3px 10px rgba(0,0,0,0.35);
+    letter-spacing: -0.5px;
+    z-index: 2;
+    text-align: right;             /* <-- FIX: căn phải */
   }
 
-  h1 {
-    font-family: 'Baloo 2', 'Segoe UI', Roboto, Arial, sans-serif;
-    font-weight: 800;
-    font-size: clamp(1.6rem, 13vw, 14rem);
-    letter-spacing: 0.01em;
+  /* ===== PROFILE ===== */
+  .profile {
+    position: relative;
+    z-index: 5;
+    background: #fff;
+    padding: 0 16px 12px;
+    border-bottom: 1px solid #e4e6eb;
+    display: flow-root;
+  }
+  .avatar-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: -44px;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 2;
+  }
+  .avatar {
+    width: 108px; height: 108px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    object-fit: cover;
+    background: #ff2d2d;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    flex-shrink: 0;
+    display: block;
+  }
+  .page-name {
+    font-size: 24px; font-weight: 800; line-height: 1.2;
+    margin-bottom: 2px;
+  }
+  .page-meta {
+    font-size: 13px; color: #65676b; line-height: 1.4;
+  }
+  .page-meta strong { color: #050505; font-weight: 600; }
+
+  /* ===== ACTIONS ===== */
+  .actions {
+    display: flex; gap: 8px; padding-top: 10px; flex-wrap: wrap;
+  }
+  .btn {
+    border: none; border-radius: 6px;
+    padding: 8px 14px; font-size: 14px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: #1877f2; color: #fff; }
+  .btn-primary:hover { background: #166fe5; }
+  .btn-secondary { background: #e4e6eb; color: #050505; }
+  .btn-secondary:hover { background: #d8dadf; }
+  .btn-secondary.active { background: #ff2d2d; color: #fff; }
+  .btn-icon { padding: 8px 12px; }
+
+  /* ===== TABS ===== */
+  .tabs {
+    display: flex; background: #fff;
+    border-bottom: 1px solid #e4e6eb;
+    padding: 0 8px;
+    overflow-x: auto; scrollbar-width: none;
+    position: sticky; top: 56px; z-index: 50;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 14px 16px;
+    font-size: 14px; font-weight: 600;
+    color: #65676b; background: none; border: none;
+    border-bottom: 3px solid transparent;
     white-space: nowrap;
-    user-select: none;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .tab.active { color: #ff2d2d; border-bottom-color: #ff2d2d; }
 
-    background: linear-gradient(180deg,
-      #fff3b0 0%, #ffd166 25%, #ffb703 45%, #ff2d2d 75%, #c1121f 100%);
-    background-size: 100% 200%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    -webkit-text-fill-color: transparent;
-
-    filter:
-      drop-shadow(0 0 10px rgba(255,45,45,0.9))
-      drop-shadow(0 0 28px rgba(255,183,3,0.75))
-      drop-shadow(0 0 60px rgba(193,18,31,0.7));
-
-    animation: shimmer 3s ease-in-out infinite alternate,
-               float 4s ease-in-out infinite;
+  /* ===== CONTENT ===== */
+  .content {
+    max-width: 680px; margin: 0 auto; padding: 8px;
+    display: grid; grid-template-columns: 1fr; gap: 8px;
+  }
+  .card {
+    background: #fff; border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    overflow: hidden;
   }
 
-  @keyframes shimmer {
-    0%   { background-position: 50% 0%; }
-    100% { background-position: 50% 100%; }
+  /* ===== SIDEBAR ===== */
+  .sidebar { display: flex; flex-direction: column; gap: 8px; }
+  .intro { padding: 16px; }
+  .intro h3, .photos-card h3 {
+    font-size: 17px; font-weight: 800; margin-bottom: 10px;
   }
-  @keyframes float {
-    0%, 100% { transform: translateY(0) scale(1); }
-    50%      { transform: translateY(-10px) scale(1.03); }
+  .intro p {
+    font-size: 14px; line-height: 1.55; color: #050505;
+    margin-bottom: 12px;
   }
+  .intro-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 6px 0; font-size: 14px; color: #65676b;
+  }
+  .intro-item .ic { font-size: 17px; width: 20px; text-align: center; }
+  .photos-card { padding: 16px; }
+  .photo-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 4px; border-radius: 8px; overflow: hidden;
+  }
+  .photo-grid > div {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #ff2d2d, #ffb703);
+  }
+  .photo-grid > div:nth-child(2) { background: linear-gradient(135deg, #ffb703, #ffd166); }
+  .photo-grid > div:nth-child(3) { background: linear-gradient(135deg, #ffd166, #ff2d2d); }
 
-  @media (prefers-reduced-motion: reduce) {
-    h1 { animation: none; }
+  /* ===== POSTS ===== */
+  .feed { display: flex; flex-direction: column; gap: 8px; }
+  .post-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 16px 6px;
+  }
+  .post-header .avatar-sm {
+    width: 42px; height: 42px; border-radius: 50%;
+    object-fit: cover; background: #ff2d2d; flex-shrink: 0;
+  }
+  .post-header .info { flex: 1; min-width: 0; }
+  .post-header .name { font-weight: 700; font-size: 14px; }
+  .post-header .time { font-size: 12px; color: #65676b; margin-top: 1px; }
+  .post-header .more {
+    background: none; border: none; color: #65676b;
+    font-size: 20px; line-height: 1; padding: 4px 8px; border-radius: 50%;
+  }
+  .post-header .more:hover { background: #f0f2f5; }
+  .post-body {
+    padding: 4px 16px 12px;
+    font-size: 15px; line-height: 1.5; color: #050505;
+    word-wrap: break-word;
+  }
+  .post-media {
+    width: 100%; aspect-ratio: 1 / 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 72px; color: rgba(255,255,255,0.95);
+    background: linear-gradient(135deg, #ff2d2d 0%, #ffb703 60%, #ffd166 100%);
+  }
+  .post-media.tall { aspect-ratio: 16 / 9; }
+  .post-stats {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 16px; font-size: 13px; color: #65676b;
+    border-bottom: 1px solid #e4e6eb;
+    gap: 8px; flex-wrap: wrap;
+  }
+  .reactions { display: flex; align-items: center; gap: 4px; }
+  .reactions .icons { letter-spacing: -4px; margin-right: 4px; }
+  .post-actions { display: flex; padding: 4px; }
+  .post-action {
+    flex: 1; padding: 8px; background: none; border: none;
+    border-radius: 6px; font-size: 14px; font-weight: 600; color: #65676b;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .post-action:hover { background: #f0f2f5; }
+  .post-action.liked { color: #ff2d2d; }
+
+  /* ===== RESPONSIVE ===== */
+  @media (min-width: 900px) {
+    .cover { height: 340px; }
+    .cover-text {
+      font-size: 64px;
+      bottom: 24px;
+      left: 32px;
+      right: 32px;             /* <-- cân đối lề phải trên desktop */
+    }
+    .avatar { width: 168px; height: 168px; }
+    .avatar-row { margin-top: -72px; }
+    .page-name { font-size: 30px; }
+    .content {
+      grid-template-columns: 360px 1fr;
+      max-width: 1100px; padding: 16px;
+    }
+    .sidebar { position: sticky; top: 130px; align-self: start; }
+    .topbar .back { display: none; }
+    .mobile-only { display: none; }
+  }
+  .desktop-only { display: none; }
+  @media (min-width: 900px) {
+    .desktop-only { display: inline-block; }
   }
 </style>
 </head>
 <body>
 
-  <h1>Ô-kê-chan!!!</h1>
+  <header class="topbar">
+    <button class="back mobile-only" aria-label="Quay lại">←</button>
+    <div class="fb-logo desktop-only">facebook</div>
+    <div class="spacer"></div>
+    <button class="icon-btn" aria-label="Tìm kiếm">🔍</button>
+    <button class="icon-btn" aria-label="Menu">☰</button>
+  </header>
 
-  <script>
-    // 1) Đăng ký service worker
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js').catch(console.error);
-      });
-    }
+  <div class="cover">
+    <div class="cover-text">Ô-kê-chan!!!</div>
+  </div>
 
-    // 2) Khóa hướng dọc (dự phòng khi manifest bị bỏ qua)
-    (function lockPortrait() {
-      if (!screen.orientation || !screen.orientation.lock) return;
+  <section class="profile">
+    <div class="avatar-row">
+      <img src="Okechan.png" alt="Okechan" class="avatar">
+    </div>
+    <h1 class="page-name">Okechan</h1>
+    <div class="page-meta">
+      <strong>@okechan</strong> · Cộng đồng · <strong>1,2 Tr</strong> người theo dõi
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="btnLike">👍 Thích</button>
+      <button class="btn btn-secondary" id="btnFollow">➕ Theo dõi</button>
+      <button class="btn btn-secondary">💬 Nhắn tin</button>
+      <button class="btn btn-secondary btn-icon" aria-label="Thêm">···</button>
+    </div>
+  </section>
 
-      const lock = () => {
-        screen.orientation.lock('portrait-primary')
-          .catch((err) => console.warn('Không khóa được hướng:', err));
-      };
+  <nav class="tabs" id="tabs">
+    <button class="tab active">Bài viết</button>
+    <button class="tab">Giới thiệu</button>
+    <button class="tab">Ảnh</button>
+    <button class="tab">Video</button>
+    <button class="tab">Xem thêm</button>
+  </nav>
 
-      lock();
+  <main class="content">
 
-      screen.orientation.addEventListener('change', () => {
-        if (screen.orientation.type.indexOf('portrait') === -1) {
-          lock();
-        }
-      });
-    })();
-  </script>
+    <aside class="sidebar">
+      <div class="card intro">
+        <h3>Giới thiệu</h3>
+        <p>Chào mừng đến với <strong>Okechan</strong>! 🌟 Nơi chia sẻ niềm vui, năng lượng tích cực và những khoảnh khắc đáng nhớ mỗi ngày.</p>
+        <div class="intro-item"><span class="ic">📧</span><span>okechan@example.com</span></div>
+        <div class="intro-item"><span class="ic">📍</span><span>Việt Nam</span></div>
+        <div class="intro-item"><span class="ic">🌐</span><span>okechan.vn</span></div>
+        <div class="intro-item"><span class="ic">📅</span><span>Tham gia ngày 1 tháng 1, 2020</span></div>
+      </div>
+      <div class="card photos-card">
+        <h3>Ảnh</h3>
+        <div class="photo-grid">
+          <div></div><div></div><div></div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="feed">
+
+      <article class="card">
+        <div class="post-header">
+          <img src="Okechan.png" alt="Okechan" class="avatar-sm">
+          <div class="info">
+            <div class="name">Okechan</div>
+            <div class="time">2 giờ trước · 🌐</div>
+          </div>
+          <button class="more">···</button>
+        </div>
+        <div class="post-body">
+          Hôm nay trời đẹp quá! Chúc mọi người một ngày tràn đầy năng lượng tích cực nhé! ☀️✨
+        </div>
+        <div class="post-media">🌟</div>
+        <div class="post-stats">
+          <div class="reactions">
+            <span class="icons">👍❤️😆</span>
+            <span>1,2K</span>
+          </div>
+          <div>246 bình luận · 89 lượt chia sẻ</div>
+        </div>
+        <div class="post-actions">
+          <button class="post-action post-like">👍 Thích</button>
+          <button class="post-action">💬 Bình luận</button>
+          <button class="post-action">↗️ Chia sẻ</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="post-header">
+          <img src="Okechan.png" alt="Okechan" class="avatar-sm">
+          <div class="info">
+            <div class="name">Okechan</div>
+            <div class="time">Hôm qua · 🌐</div>
+          </div>
+          <button class="more">···</button>
+        </div>
+        <div class="post-body">
+          Nhắc nhở nhẹ nhàng: Uống đủ nước, ngủ đủ giấc và đừng quên mỉm cười nha! 💧😴😊
+        </div>
+        <div class="post-stats">
+          <div class="reactions">
+            <span class="icons">👍❤️</span>
+            <span>856</span>
+          </div>
+          <div>112 bình luận · 34 lượt chia sẻ</div>
+        </div>
+        <div class="post-actions">
+          <button class="post-action post-like">👍 Thích</button>
+          <button class="post-action">💬 Bình luận</button>
+          <button class="post-action">↗️ Chia sẻ</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="post-header">
+          <img src="Okechan.png" alt="Okechan" class="avatar-sm">
+          <div class="info">
+            <div class="name">Okechan</div>
+            <div class="time">3 ngày trước · 🌐</div>
+          </div>
+          <button class="more">···</button>
+        </div>
+        <div class="post-body">
+          Ai còn thức không? Kể tôi nghe một câu chuyện vui nào! 🎉
+        </div>
+        <div class="post-media tall">🎉</div>
+        <div class="post-stats">
+          <div class="reactions">
+            <span class="icons">👍❤️😆😮</span>
+            <span>2,4K</span>
+          </div>
+          <div>532 bình luận · 178 lượt chia sẻ</div>
+        </div>
+        <div class="post-actions">
+          <button class="post-action post-like">👍 Thích</button>
+          <button class="post-action">💬 Bình luận</button>
+          <button class="post-action">↗️ Chia sẻ</button>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+<script>
+  const btnLike = document.getElementById('btnLike');
+  const btnFollow = document.getElementById('btnFollow');
+  let liked = false, followed = false;
+
+  btnLike.addEventListener('click', () => {
+    liked = !liked;
+    btnLike.textContent = liked ? '👍 Đã thích' : '👍 Thích';
+  });
+
+  btnFollow.addEventListener('click', () => {
+    followed = !followed;
+    btnFollow.classList.toggle('active', followed);
+    btnFollow.textContent = followed ? '✓ Đang theo dõi' : '➕ Theo dõi';
+  });
+
+  document.querySelectorAll('.post-like').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('liked');
+      btn.textContent = btn.classList.contains('liked') ? '👍 Đã thích' : '👍 Thích';
+    });
+  });
+
+  document.querySelectorAll('#tabs .tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#tabs .tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
 </body>
 </html>
