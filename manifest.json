@@ -1,0 +1,26 @@
+{
+  "name": "Ô-kê-chan!!!",
+  "short_name": "Okechan",
+  "description": "Trang Ô-kê-chan toàn màn hình",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b0118",
+  "theme_color": "#ff4d6d",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "Okechan-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "Okechan.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
